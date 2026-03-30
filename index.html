@@ -8,11 +8,11 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
     <style>
         :root {
-            --primary-gradient: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
-            --kpop-pink: #ff007a;
-            --dark-bg: #0a0a0c;
-            --glass: rgba(255, 255, 255, 0.05);
-            --glass-border: rgba(255, 255, 255, 0.1);
+            --bg-white: #FFFFFF;
+            --soft-purple: #E6CFE6;
+            --accent-purple: #9d81a0; /* 深一點的紫色用於文字與按鈕 */
+            --text-dark: #2d2d2d;
+            --glass: rgba(230, 207, 230, 0.2);
         }
 
         * {
@@ -23,89 +23,86 @@
         }
 
         body {
-            background-color: var(--dark-bg);
-            color: #fff;
-            overflow: hidden; /* 防止主頁面滾動，內部區域滾動 */
+            background-color: var(--bg-white);
+            color: var(--text-dark);
+            overflow: hidden;
             height: 100vh;
             display: flex;
             flex-direction: column;
         }
 
-        /* --- 1. 上方主題橫幅 --- */
+        /* --- 上方主題橫幅 --- */
         header {
-            height: 15vh;
-            background: linear-gradient(to right, #000, #1a1a1a);
+            height: 12vh;
+            background: var(--bg-white);
             display: flex;
             align-items: center;
-            padding: 0 40px;
-            border-bottom: 1px solid var(--glass-border);
-            position: relative;
+            padding: 0 50px;
+            border-bottom: 2px solid var(--soft-purple);
             z-index: 10;
         }
 
         header h1 {
-            font-size: 1.8rem;
-            letter-spacing: 2px;
-            background: var(--primary-gradient);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            font-size: 1.6rem;
+            letter-spacing: 1px;
+            color: var(--text-dark);
             font-weight: 900;
-            text-transform: uppercase;
+            border-left: 8px solid var(--soft-purple);
+            padding-left: 20px;
         }
 
         /* --- 容器佈局 --- */
         .main-container {
             display: flex;
             flex: 1;
-            height: 85vh;
+            height: 88vh;
         }
 
-        /* --- 2. 左方選單 --- */
+        /* --- 左方選單 --- */
         nav {
-            width: 280px;
-            background: rgba(20, 20, 25, 0.8);
-            border-right: 1px solid var(--glass-border);
-            padding: 40px 20px;
+            width: 300px;
+            background: var(--soft-purple);
+            padding: 50px 30px;
             display: flex;
             flex-direction: column;
-            gap: 20px;
+            gap: 15px;
+            box-shadow: 10px 0 30px rgba(0,0,0,0.02);
         }
 
         .menu-item {
-            padding: 15px 20px;
-            border-radius: 12px;
+            padding: 18px 25px;
+            border-radius: 0 30px 30px 0; /* K-POP 律動感的圓角 */
             cursor: pointer;
-            transition: all 0.3s ease;
-            border: 1px solid transparent;
-            color: #aaa;
-            font-weight: 500;
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            color: #7d6a7d;
+            font-weight: 700;
+            margin-left: -30px;
+            padding-left: 45px;
         }
 
         .menu-item:hover {
-            background: var(--glass);
-            color: #fff;
+            background: rgba(255, 255, 255, 0.5);
             transform: translateX(10px);
+            color: var(--text-dark);
         }
 
         .menu-item.active {
-            background: var(--primary-gradient);
-            color: #000;
-            font-weight: 700;
-            box-shadow: 0 10px 20px rgba(79, 172, 254, 0.4);
+            background: var(--bg-white);
+            color: var(--accent-purple);
+            box-shadow: -5px 5px 15px rgba(0,0,0,0.05);
         }
 
-        /* --- 3. 右方內容顯示區 --- */
+        /* --- 右方內容顯示區 --- */
         main {
             flex: 1;
-            padding: 50px;
+            padding: 60px;
             overflow-y: auto;
-            background: radial-gradient(circle at top right, #1a1a2e, #0a0a0c);
-            position: relative;
+            background: linear-gradient(135deg, #ffffff 0%, #f9f4f9 100%);
         }
 
         .content-section {
             display: none;
-            max-width: 900px;
+            max-width: 850px;
             margin: 0 auto;
         }
 
@@ -115,143 +112,153 @@
 
         /* 作品風格卡片 */
         .card {
-            background: var(--glass);
-            backdrop-filter: blur(10px);
-            border: 1px solid var(--glass-border);
-            border-radius: 24px;
-            padding: 40px;
-            margin-top: 20px;
+            background: white;
+            border: 1px solid var(--soft-purple);
+            border-radius: 4px; /* 現代藝廊那種俐落的直角感 */
+            padding: 45px;
+            margin-top: 30px;
+            box-shadow: 20px 20px 0px var(--soft-purple); /* 藝術層次感陰影 */
         }
 
         h2 {
-            font-size: 2.5rem;
-            margin-bottom: 20px;
+            font-size: 3rem;
+            margin-bottom: 10px;
             font-weight: 900;
+            color: var(--text-dark);
+            text-transform: uppercase;
+        }
+
+        .subtitle {
+            color: var(--accent-purple);
+            font-weight: 700;
+            margin-bottom: 30px;
+            display: block;
         }
 
         .btn-link {
             display: inline-block;
-            margin-top: 20px;
-            padding: 12px 30px;
-            background: transparent;
-            border: 2px solid #4facfe;
-            color: #4facfe;
+            margin-top: 30px;
+            padding: 12px 35px;
+            background: var(--text-dark);
+            color: #fff;
             text-decoration: none;
-            border-radius: 50px;
+            font-weight: 700;
+            transition: 0.3s;
+            letter-spacing: 1px;
+        }
+
+        .btn-link:hover {
+            background: var(--accent-purple);
+            transform: translateY(-3px);
+        }
+
+        .reflection-item {
+            margin-bottom: 35px;
+            padding: 20px;
+            background: var(--glass);
+            border-radius: 8px;
+        }
+
+        /* 互動重點提醒 */
+        .highlight-hint {
+            background: var(--soft-purple);
+            padding: 2px 8px;
+            cursor: help;
             font-weight: 700;
             transition: 0.3s;
         }
 
-        .btn-link:hover {
-            background: #4facfe;
-            color: #000;
-        }
-
-        .reflection-item {
-            margin-bottom: 25px;
-            padding-left: 20px;
-            border-left: 3px solid var(--kpop-pink);
-        }
-
-        /* 重點提醒樣式 */
-        .highlight-hint {
-            color: #00f2fe;
-            text-decoration: underline;
-            cursor: help;
-            font-weight: bold;
+        .highlight-hint:hover {
+            background: var(--accent-purple);
+            color: white;
         }
 
         /* Modal 提示視窗 */
         .modal {
             display: none;
             position: fixed;
-            top: 50%;
-            left: 50%;
+            top: 50%; left: 50%;
             transform: translate(-50%, -50%);
             background: #fff;
-            color: #000;
-            padding: 30px;
-            border-radius: 15px;
+            padding: 40px;
+            border: 3px solid var(--text-dark);
             z-index: 100;
-            box-shadow: 0 0 50px rgba(0,0,0,0.5);
-            max-width: 400px;
-            text-align: center;
+            max-width: 450px;
         }
 
         .modal-overlay {
             display: none;
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0,0,0,0.8);
+            background: rgba(230, 207, 230, 0.6);
+            backdrop-filter: blur(4px);
             z-index: 99;
         }
 
-        /* 響應式微調 */
-        @media (max-width: 768px) {
-            .main-container { flex-direction: column; }
-            nav { width: 100%; height: auto; flex-direction: row; overflow-x: auto; }
-            header h1 { font-size: 1.2rem; }
+        .close-btn {
+            margin-top: 25px;
+            background: none;
+            border: 1px solid #ccc;
+            padding: 5px 15px;
+            cursor: pointer;
         }
     </style>
 </head>
 <body>
 
 <header>
-    <h1 class="animate__animated animate__fadeInDown">114-2 高三科技應用專題作品集 - 31027 謝宗諺</h1>
+    <h1 class="animate__animated animate__fadeIn">114-2 高三科技應用專題作品集 - 31027 謝宗諺</h1>
 </header>
 
 <div class="main-container">
     <nav>
-        <div class="menu-item active" onclick="showSection('game')">網頁遊戲</div>
-        <div class="menu-item" onclick="showSection('3d')">3D 作品</div>
-        <div class="menu-item" onclick="showSection('reflection')">學習反思與總結</div>
+        <div class="menu-item active" onclick="showSection('game')">WEB GAME</div>
+        <div class="menu-item" onclick="showSection('3d')">3D MODELING</div>
+        <div class="menu-item" onclick="showSection('reflection')">REFLECTION</div>
     </nav>
 
-    <main id="content-area">
-        <section id="game" class="content-section active animate__animated animate__fadeInUp">
-            <h2>極限滑雪 – 大賽版</h2>
+    <main>
+        <section id="game" class="content-section active animate__animated animate__fadeInRight">
+            <h2>極限滑雪</h2>
+            <span class="subtitle">大賽版 / Web-based Game</span>
             <div class="card">
-                <p style="font-size: 1.2rem; line-height: 1.8; color: #ccc;">
-                    這是一場關於速度與邏輯的冒險。
+                <h4 style="margin-bottom:15px; color: var(--accent-purple);">[ 創作心得 ]</h4>
+                <p style="line-height: 2; letter-spacing: 0.5px;">
+                    我覺得用 <span class="highlight-hint" onclick="showAlert('AI 輔助開發', 'AI 縮短了從靈感到實踐的距離，讓我能專注於遊戲玩法的設計。')">AI 做網頁小遊戲</span> 真的非常方便。
+                    之前還要慢慢地打程式碼根除錯，現在不用了，我只需要把我的想法跟 AI 說，他就會依照我的想法生成出我要做的東西！
                 </p>
-                <div style="margin: 30px 0;">
-                    <h4 style="color: var(--kpop-pink);">創作心得</h4>
-                    <p>我覺得用 <span class="highlight-hint" onclick="showAlert('AI 的力量', 'AI 讓開發者的角色從「打字員」變成了「架構師」，這就是未來的趨勢！')">AI 做網頁小遊戲</span> 真的非常方便，之前還要慢慢地打程式碼根除錯，現在不用了，我只需要把我的想法跟 AI 說，他就會依照我的想法生成出我要做的東西！</p>
-                </div>
-                <a href="https://kyujinqq.github.io/webgame/ai_studio_code.html" target="_blank" class="btn-link">進入賽道 ➔</a>
+                <a href="https://kyujinqq.github.io/webgame/ai_studio_code.html" target="_blank" class="btn-link">LAUNCH PROJECT ➔</a>
             </div>
         </section>
 
-        <section id="3d" class="content-section animate__animated animate__fadeInUp">
-            <h2>Care Bear <span style="font-size: 1rem; color: #888;">(Friendly Bear)</span></h2>
+        <section id="3d" class="content-section animate__animated animate__fadeInRight">
+            <h2>Care Bear</h2>
+            <span class="subtitle">Friendly Bear / 3D Asset</span>
             <div class="card">
-                <p style="font-size: 1.2rem; line-height: 1.8; color: #ccc;">一隻既可愛又友善的熊熊。</p>
-                <div style="margin: 30px 0;">
-                    <h4 style="color: var(--kpop-pink);">創作心得</h4>
-                    <p>這是我第一次接觸 <span class="highlight-hint" onclick="showAlert('3D 建模', '建模不僅是技術，更是將想像力具象化的藝術空間。')">3D 建模</span> 這個領域，我覺得非常的有趣，儘管在過程上有點艱辛，但看到成果第一次就成功我還是很開心的！！！</p>
-                </div>
-                <a href="https://github.com/KyujinQQ/3d" target="_blank" class="btn-link">查看模型資源 ➔</a>
+                <p style="font-size: 1.1rem; margin-bottom: 20px;">一隻既可愛又友善的熊熊。</p>
+                <h4 style="margin-bottom:15px; color: var(--accent-purple);">[ 創作心得 ]</h4>
+                <p style="line-height: 2;">
+                    這是我第一次接觸 <span class="highlight-hint" onclick="showAlert('初探 3D 領域', '從平面到立體，建模帶給我全新的空間邏輯思考訓練。')">3D 建模</span> 這個領域，我覺得非常的有趣，儘管在過程上有點艱辛，但看到成果第一次就成功我還是很開心的！！！
+                </p>
+                <a href="https://github.com/KyujinQQ/3d" target="_blank" class="btn-link">VIEW MODEL ➔</a>
             </div>
         </section>
 
-        <section id="reflection" class="content-section animate__animated animate__fadeInUp">
-            <h2>學習反思與總結</h2>
+        <section id="reflection" class="content-section animate__animated animate__fadeInRight">
+            <h2>學習反思</h2>
+            <span class="subtitle">Summary of Learning</span>
             <div class="card">
                 <div class="reflection-item">
-                    <strong>1. 3D 物件製作</strong>
-                    <p>使用 Monster Mash 及 Polycam，過程非常有趣且真實。</p>
+                    <strong>01. 技術實踐</strong>
+                    <p>使用 Monster Mash 及 Polycam 製作 3D 物件，並透過 Google AI Studio 生成網頁遊戲。</p>
                 </div>
                 <div class="reflection-item">
-                    <strong>2. 網頁遊戲開發</strong>
-                    <p>透過 <span class="highlight-hint" onclick="showAlert('Google AI Studio', '這是一個強大的工具，能讓創意在幾分鐘內變成可運行的程式碼。')">Google AI Studio</span> 實踐創意，讓我印象深刻。</p>
+                    <strong>02. 挑戰與突破</strong>
+                    <p>最難的是在 <span class="highlight-hint" onclick="showAlert('技術瓶頸', 'GitHub 的驗證問題一度讓人沮喪，但我學會了切換設備與尋找替代方案。')">創建 GitHub 帳號</span> 與上傳過程。雖然瑣碎且碰到難關，但一一解決後得到了滿滿的成就感。</p>
                 </div>
                 <div class="reflection-item">
-                    <strong>3. 雲端部署</strong>
-                    <p>使用 GitHub 上傳網頁。最難的部分是 <span class="highlight-hint" onclick="showAlert('克服障礙', '面對繁瑣的驗證與報錯，堅持到底就是成功的關鍵。')">創建帳號與上傳過程</span>，雖然過程瑣碎，但解決難關後的成就感是無價的。</p>
-                </div>
-                <div class="reflection-item">
-                    <strong>4. 網站生成</strong>
-                    <p>使用 Gemini 生成學習成果網站首頁，完美整合所有作品。</p>
+                    <strong>03. 數位整合</strong>
+                    <p>最後使用 Gemini 生成學習成果網站首頁，將所有片段整合成完整的故事。</p>
                 </div>
             </div>
         </section>
@@ -260,38 +267,26 @@
 
 <div class="modal-overlay" id="overlay" onclick="closeAlert()"></div>
 <div class="modal" id="modal">
-    <h3 id="modal-title" style="margin-bottom: 15px; color: var(--kpop-pink);"></h3>
-    <p id="modal-text" style="line-height: 1.6;"></p>
-    <button onclick="closeAlert()" style="margin-top: 20px; padding: 8px 20px; cursor:pointer;">關閉</button>
+    <h3 id="modal-title" style="margin-bottom: 15px; border-bottom: 2px solid var(--soft-purple); padding-bottom: 10px;"></h3>
+    <p id="modal-text" style="line-height: 1.8; color: #555;"></p>
+    <button class="close-btn" onclick="closeAlert()">CLOSE</button>
 </div>
 
 <script>
-    // 頁面切換邏輯
     function showSection(sectionId) {
-        // 隱藏所有區塊
-        document.querySelectorAll('.content-section').forEach(section => {
-            section.classList.remove('active');
-        });
+        document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
+        document.querySelectorAll('.menu-item').forEach(m => m.classList.remove('active'));
         
-        // 移除所有選單 active 狀態
-        document.querySelectorAll('.menu-item').forEach(item => {
-            item.classList.remove('active');
-        });
-
-        // 顯示目標區塊
         const target = document.getElementById(sectionId);
         target.classList.add('active');
-        
-        // 更新選單狀態
         event.currentTarget.classList.add('active');
 
-        // 觸發進場動畫重新播放
-        target.classList.remove('animate__fadeInUp');
-        void target.offsetWidth; // 強制重繪
-        target.classList.add('animate__fadeInUp');
+        // 動畫重置
+        target.classList.remove('animate__fadeInRight');
+        void target.offsetWidth;
+        target.classList.add('animate__fadeInRight');
     }
 
-    // 彈出視窗邏輯
     function showAlert(title, text) {
         document.getElementById('modal-title').innerText = title;
         document.getElementById('modal-text').innerText = text;
