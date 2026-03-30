@@ -3,317 +3,329 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>114-2 高三科技應用專題作品集</title>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;500;700&family=Montserrat:wght@300;600&display=swap" rel="stylesheet">
+    <title>114-2 高三科技應用專題作品集 - 謝宗諺</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;500;700&family=Syncopate:wght@700&display=swap" rel="stylesheet">
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     <style>
         :root {
             --bg-white: #FFFFFF;
-            --sub-purple: #E6CFE6;
+            --sub-purple: #E6CFE6; /* 淡紫色襯色 */
             --accent-purple: #D1B3D1;
-            --text-dark: #2D2D2D;
-            --glass-white: rgba(255, 255, 255, 0.8);
+            --text-main: #2D2D2D;
+            --glass: rgba(255, 255, 255, 0.7);
         }
 
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Montserrat', 'Noto Sans TC', sans-serif;
+            font-family: 'Noto Sans TC', sans-serif;
         }
 
         body {
             background-color: var(--bg-white);
-            color: var(--text-dark);
-            overflow-x: hidden;
+            color: var(--text-main);
+            overflow: hidden; /* 防止主視窗滾動，交由內容區滾動 */
             height: 100vh;
             display: flex;
             flex-direction: column;
         }
 
-        /* 背景流動質感 */
-        .bg-gradient {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: radial-gradient(circle at 10% 20%, rgba(230, 207, 230, 0.3) 0%, transparent 50%);
-            z-index: -1;
-        }
-
-        /* --- 1. 上方主題橫幅 --- */
-        header {
-            height: 80px;
-            background: var(--bg-white);
-            border-bottom: 2px solid var(--sub-purple);
-            display: flex;
-            align-items: center;
-            padding: 0 40px;
-            z-index: 100;
-            box-shadow: 0 4px 15px rgba(230, 207, 230, 0.2);
-        }
-
-        header h1 {
-            font-size: 1.4rem;
-            letter-spacing: 2px;
-            font-weight: 600;
-            background: linear-gradient(90deg, #2D2D2D, #D1B3D1);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        /* --- 容器佈局 --- */
-        .main-container {
-            display: flex;
-            flex: 1;
-            overflow: hidden;
-        }
-
-        /* --- 2. 左方選單 --- */
-        nav {
-            width: 280px;
-            background: var(--bg-white);
-            border-right: 1px solid #f0f0f0;
-            padding: 40px 20px;
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-        }
-
-        .nav-item {
-            padding: 15px 20px;
-            border-radius: 12px;
-            cursor: pointer;
-            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            font-weight: 500;
-            border: 1px solid transparent;
-            color: #888;
-        }
-
-        .nav-item:hover {
-            background: var(--sub-purple);
-            color: var(--text-dark);
-            transform: translateX(10px);
-        }
-
-        .nav-item.active {
-            background: var(--sub-purple);
-            color: var(--text-dark);
-            border-left: 5px solid var(--accent-purple);
-            font-weight: 700;
-        }
-
-        /* --- 3. 右方內容區 --- */
-        main {
-            flex: 1;
-            padding: 50px;
-            overflow-y: auto;
-            scroll-behavior: smooth;
-        }
-
-        .content-section {
-            display: none; /* 初始隱藏 */
-            max-width: 900px;
-            animation: fadeIn 0.8s ease-out;
-        }
-
-        .content-section.active {
-            display: block;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* 卡片設計 */
-        .card {
-            background: var(--bg-white);
-            border: 1px solid var(--sub-purple);
-            border-radius: 20px;
-            padding: 30px;
-            box-shadow: 10px 10px 30px rgba(230, 207, 230, 0.1);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .card::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 5px;
-            height: 100%;
-            background: var(--sub-purple);
-        }
-
-        h2 {
-            font-size: 2rem;
-            margin-bottom: 20px;
-            color: var(--text-dark);
-        }
-
-        .badge {
-            display: inline-block;
-            padding: 5px 15px;
-            background: var(--sub-purple);
-            border-radius: 50px;
-            font-size: 0.8rem;
-            margin-bottom: 15px;
-        }
-
-        p {
-            line-height: 1.8;
-            color: #555;
-            margin-bottom: 20px;
-        }
-
-        .btn-link {
-            display: inline-block;
-            text-decoration: none;
-            color: var(--text-dark);
-            padding: 10px 25px;
-            border: 1px solid var(--accent-purple);
-            border-radius: 50px;
-            transition: 0.3s;
-            font-weight: 600;
-        }
-
-        .btn-link:hover {
-            background: var(--accent-purple);
-            color: white;
-        }
-
-        /* 互動提示標籤 */
-        .tip-trigger {
-            color: #D1B3D1;
-            text-decoration: underline dotted;
-            cursor: pointer;
-            font-weight: bold;
-        }
-
-        /* --- 彈窗 Modal --- */
-        .modal {
-            display: none;
-            position: fixed;
-            top: 0; left: 0;
-            width: 100%; height: 100%;
-            background: rgba(0,0,0,0.5);
-            z-index: 1000;
-            justify-content: center;
-            align-items: center;
-            backdrop-filter: blur(5px);
-        }
-
-        .modal-content {
-            background: white;
-            padding: 30px;
-            border-radius: 20px;
-            max-width: 400px;
-            text-align: center;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
-        }
-
-        .close-modal {
-            margin-top: 20px;
-            padding: 8px 20px;
-            background: var(--sub-purple);
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-        }
-
-        /* 故事感啟動畫面 */
-        #intro-overlay {
+        /* --- 故事感進入動畫 --- */
+        #intro-loader {
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
             background: var(--bg-white);
             z-index: 9999;
             display: flex;
-            flex-direction: column;
             justify-content: center;
             align-items: center;
-            transition: 1s ease;
+            transition: opacity 1s ease;
         }
 
-        .loader-text {
-            font-size: 1.5rem;
-            letter-spacing: 5px;
-            animation: pulse 2s infinite;
+        .loader-content {
+            text-align: center;
+            animation: breathe 2s infinite ease-in-out;
         }
 
-        @keyframes pulse {
-            0% { opacity: 0.3; }
-            50% { opacity: 1; }
-            100% { opacity: 0.3; }
+        .loader-content h2 {
+            font-family: 'Syncopate', sans-serif;
+            letter-spacing: 8px;
+            color: var(--accent-purple);
+        }
+
+        @keyframes breathe {
+            0%, 100% { transform: scale(0.95); opacity: 0.5; }
+            50% { transform: scale(1); opacity: 1; }
+        }
+
+        /* --- 上方橫幅 --- */
+        header {
+            height: 80px;
+            background: var(--bg-white);
+            display: flex;
+            align-items: center;
+            padding: 0 40px;
+            border-bottom: 1px solid var(--sub-purple);
+            z-index: 10;
+            box-shadow: 0 4px 20px rgba(230, 207, 230, 0.2);
+        }
+
+        header h1 {
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        /* --- 版面配置 --- */
+        .wrapper {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+
+        /* --- 左方選單 --- */
+        nav {
+            width: 280px;
+            background: linear-gradient(180deg, #FFFFFF 0%, #FDF8FD 100%);
+            border-right: 1px solid var(--sub-purple);
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .menu-btn {
+            padding: 18px 25px;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            border: 1px solid transparent;
+            color: #888;
+            position: relative;
+        }
+
+        .menu-btn:hover {
+            background: var(--sub-purple);
+            color: var(--text-main);
+            transform: translateX(5px);
+        }
+
+        .menu-btn.active {
+            background: var(--sub-purple);
+            color: var(--text-main);
+            font-weight: 700;
+            box-shadow: 0 4px 15px rgba(230, 207, 230, 0.4);
+        }
+
+        /* --- 右方內容區 --- */
+        main {
+            flex: 1;
+            padding: 60px;
+            overflow-y: auto;
+            background-image: radial-gradient(var(--sub-purple) 0.5px, transparent 0.5px);
+            background-size: 30px 30px; /* 輕微網點裝飾增加藝術感 */
+        }
+
+        .content-section {
+            display: none;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .content-section.active {
+            display: block;
+            animation: slideUp 0.6s ease-out forwards;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 卡片元件 */
+        .card {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--sub-purple);
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: 20px 20px 60px rgba(230, 207, 230, 0.1);
+        }
+
+        .card-tag {
+            display: inline-block;
+            padding: 4px 12px;
+            background: var(--sub-purple);
+            border-radius: 50px;
+            font-size: 0.75rem;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+
+        .highlight-box {
+            background: #FDF8FD;
+            padding: 25px;
+            border-radius: 20px;
+            margin: 20px 0;
+            border-left: 4px solid var(--accent-purple);
+        }
+
+        .btn-visit {
+            display: inline-block;
+            text-decoration: none;
+            padding: 12px 30px;
+            background: var(--text-main);
+            color: white;
+            border-radius: 50px;
+            margin-top: 20px;
+            transition: 0.3s;
+            font-weight: 500;
+        }
+
+        .btn-visit:hover {
+            background: var(--accent-purple);
+            transform: scale(1.05);
+        }
+
+        /* 互動提示 */
+        .tip {
+            color: var(--accent-purple);
+            text-decoration: underline;
+            text-underline-offset: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* --- 彈出視窗 --- */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.4);
+            z-index: 1000;
+            backdrop-filter: blur(4px);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-body {
+            background: white;
+            padding: 40px;
+            border-radius: 25px;
+            max-width: 450px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        .modal-body h3 { margin-bottom: 15px; color: var(--accent-purple); }
+        .close-btn {
+            margin-top: 25px;
+            padding: 10px 30px;
+            border: none;
+            background: var(--sub-purple);
+            border-radius: 50px;
+            cursor: pointer;
+        }
+
+        /* 響應式微調 */
+        @media (max-width: 768px) {
+            .wrapper { flex-direction: column; }
+            nav { width: 100%; height: auto; flex-direction: row; overflow-x: auto; padding: 10px; }
+            .menu-btn { white-space: nowrap; padding: 10px 15px; }
+            main { padding: 20px; }
         }
     </style>
 </head>
 <body>
 
-    <div class="bg-gradient"></div>
-
-    <div id="intro-overlay">
-        <div class="loader-text">ZONG-YAN PORTFOLIO</div>
-        <p style="margin-top:20px; font-size: 0.9rem; color: #aaa;">科技與創意的交匯點</p>
+    <div id="intro-loader">
+        <div class="loader-content">
+            <h2>LOADING EXPERIENCE</h2>
+            <p>科技應用專題作品集</p>
+        </div>
     </div>
 
     <header>
         <h1>114-2 高三科技應用專題作品集 - 31027 謝宗諺</h1>
     </header>
 
-    <div class="main-container">
+    <div class="wrapper">
         <nav>
-            <div class="nav-item active" onclick="showSection('game')">網頁遊戲</div>
-            <div class="nav-item" onclick="showSection('threeD')">3D作品</div>
-            <div class="nav-item" onclick="showSection('reflection')">學習反思與總結</div>
+            <div class="menu-btn active" onclick="switchTab(event, 'game')">網頁遊戲</div>
+            <div class="menu-btn" onclick="switchTab(event, '3d1')">3D作品 (Self)</div>
+            <div class="menu-btn" onclick="switchTab(event, '3d2')">3D作品 (AI)</div>
+            <div class="menu-btn" onclick="switchTab(event, 'final')">學習反思與總結</div>
         </nav>
 
         <main>
-            <section id="game" class="content-section active" data-aos="fade-left">
+            <section id="game" class="content-section active">
                 <div class="card">
-                    <span class="badge">AI Studio x Web Game</span>
+                    <span class="badge card-tag">WEB GAME</span>
                     <h2>極限滑雪 – 大賽版</h2>
-                    <p>這是一款透過指令生成的網頁小遊戲。在這個作品中，我嘗試挑戰如何將複雜的遊戲邏輯透過自然語言傳達給 AI。</p>
-                    <div style="background: #f9f9f9; padding: 20px; border-radius: 10px; margin-bottom: 20px;">
-                        <strong>創作心得：</strong>
-                        <p>我覺得用 <span class="tip-trigger" onclick="openModal('AI 技術', 'AI 不僅是工具，更是共同創作者，讓除錯不再是開發者的噩夢。')">AI 做網頁小遊戲</span> 真的非常方便，之前還要慢慢地打程式碼跟除錯，現在不用了，我只需要把我的想法跟AI說，他就會依照我的想法生成出我要做的東西！</p>
+                    <p>利用 Google AI Studio 進行協作開發的動態網頁遊戲。</p>
+                    <div class="highlight-box">
+                        <strong>創作心得：</strong><br>
+                        我覺得用 <span class="tip" onclick="pop('AI 開發優勢', 'AI 能夠大幅降低語法除錯的時間，讓創作者專注於「邏輯」與「創意」的表達。')">AI 做網頁小遊戲</span> 真的非常方便，之前還要慢慢地打程式碼跟除錯，現在不用了，我只需要把我的想法跟AI說，他就會依照我的想法生成出我要做的東西！
                     </div>
-                    <a href="https://kyujinqq.github.io/webgame/ai_studio_code.html" target="_blank" class="btn-link">進入遊戲專案 →</a>
+                    <a href="https://kyujinqq.github.io/webgame/ai_studio_code.html" target="_blank" class="btn-visit">立即體驗遊戲作品</a>
                 </div>
             </section>
 
-            <section id="threeD" class="content-section" data-aos="fade-left">
+            <section id="3d1" class="content-section">
                 <div class="card">
-                    <span class="badge">3D Modeling</span>
-                    <h2>Care Bear (Friendly Bear)</h2>
-                    <p>角色概念：一隻既可愛又友善的熊熊。透過數位建模呈現溫暖、治癒的質感。</p>
-                    <div style="background: #f9f9f9; padding: 20px; border-radius: 10px; margin-bottom: 20px;">
-                        <strong>創作心得：</strong>
-                        <p>這是我第一次接觸 <span class="tip-trigger" onclick="openModal('3D 建模', '建模不僅是技術，更是對空間與形狀的深度體悟。')">3D 建模</span> 這個領域，我覺得非常的有趣，儘管在過程上有點艱辛，但看到成果第一次就成功我還是很開心的！！！</p>
+                    <span class="badge card-tag">3D MODELING / MANUAL</span>
+                    <h2>Care Bear (Friendly Bear) Made by Myself</h2>
+                    <p>這是一個基於照片建模技術的作品，透過 121 張不同角度的照片精準還原熊熊的細節。</p>
+                    <div class="highlight-box">
+                        <strong>創作心得：</strong><br>
+                        這是我第一次接觸 3D 建模這個領域，我覺得非常的有趣，儘管在過程上有點艱辛，但看到成果第一次就成功我還是很開心的！！！
                     </div>
-                    <a href="https://github.com/KyujinQQ/3d" target="_blank" class="btn-link">查看模型資源庫 →</a>
+                    <a href="https://kyujinqq.github.io/3d-person/" target="_blank" class="btn-visit">開啟 3D 模型檢視</a>
                 </div>
             </section>
 
-            <section id="reflection" class="content-section" data-aos="fade-left">
+            <section id="3d2" class="content-section">
                 <div class="card">
-                    <span class="badge">Reflection</span>
+                    <span class="badge card-tag">3D MODELING / AI GENERATED</span>
+                    <h2>Care Bear (Friendly Bear) Made by AI</h2>
+                    <p>展示 AI 的驚人計算能力，僅需一張照片即可預測並生成立體物件。</p>
+                    <div class="highlight-box">
+                        <strong>創作心得：</strong><br>
+                        這是我第一次接觸 3D 建模。看到 <span class="tip" onclick="pop('AI 建模技術', '透過深度學習技術，AI 能補足照片中看不見的背面細節，生成完整的網格模型。')">AI 可以只用一張照片</span> 就幫建出來一個立體的物件就覺得很新奇！！！
+                    </div>
+                    <a href="https://kyujinqq.github.io/3d/" target="_blank" class="btn-visit">查看 AI 生成成果</a>
+                </div>
+            </section>
+
+            <section id="final" class="content-section">
+                <div class="card">
+                    <span class="badge card-tag">FINAL REFLECTION</span>
                     <h2>學習反思與總結</h2>
-                    <p>這門課程不僅是技術的累積，更是一場從 0 到 1 的創作旅程。</p>
+                    <p>本學期科技應用專題涵蓋了從 3D 建模、AI 協作到網頁發佈的全方位技能。</p>
                     
-                    <ul style="list-style: none; margin-bottom: 30px;">
-                        <li style="margin-bottom: 10px;">✦ 使用 Monster Mash 及 Polycam 製作 3D 物件</li>
-                        <li style="margin-bottom: 10px;">✦ 使用 Google AI Studio 生成網頁遊戲</li>
-                        <li style="margin-bottom: 10px;">✦ 使用 GitHub 上傳網頁</li>
-                        <li style="margin-bottom: 10px;">✦ 使用 Gemini 生成學習成果網站首頁</li>
+                    <ul style="margin-left: 20px; line-height: 2;">
+                        <li>使用 Monster Mash 及 Polycam 製作 3D 物件</li>
+                        <li>使用 Google AI Studio 生成網頁遊戲</li>
+                        <li>使用 GitHub 上傳網頁</li>
+                        <li>使用 Gemini 生成學習成果網站首頁</li>
                     </ul>
 
-                    <div style="border-top: 1px solid var(--sub-purple); pt: 20px;">
-                        <p><strong>心得筆記：</strong></p>
-                        <p>製作 3D 物件很有趣，而且很真實；Google AI Studio 生成網頁遊戲令我印象深刻，讓我可以只表達我的想法就可以有一個真實的網頁被做出來。</p>
-                        <p>我覺得最難的是在 <span class="tip-trigger" onclick="openModal('克服難關', '技術問題總會有解法，關鍵在於耐心與尋找正確的替代方案（如改用手機驗證）。')">創建 GitHub 帳號</span> 的時候，因為一直驗證不過，最後用手機創建帳號才成功；網頁上傳到 GitHub 過程也是，非常的瑣碎，碰到了非常多的難關，還好一一解決，最後也得到滿滿的成就感。</p>
+                    <div class="highlight-box">
+                        製作 3D 物件很有趣，而且很真實；Google AI Studio 生成網頁遊戲令我印象深刻。
+                        <br><br>
+                        <strong>面臨的挑戰：</strong><br>
+                        我覺得最難的是在 <span class="tip" onclick="pop('GitHub 驗證難題', 'GitHub 的安全驗證有時會對 PC 端網路環境較為嚴格，切換到行動裝置通常是解決驗證卡關的好方法。')">創建 GitHub 帳號</span> 的時候，因為一直驗證不過，最後用手機才成功；上傳過程也碰到了非常多的難關，還好一一解決，最後也得到滿滿的成就感。
                     </div>
                 </div>
             </section>
@@ -321,64 +333,58 @@
     </div>
 
     <div id="modal" class="modal">
-        <div class="modal-content">
-            <h3 id="modal-title" style="margin-bottom: 15px; color: var(--accent-purple);"></h3>
-            <p id="modal-desc"></p>
-            <button class="close-modal" onclick="closeModal()">關閉</button>
+        <div class="modal-body">
+            <h3 id="modal-title">提醒</h3>
+            <p id="modal-text"></p>
+            <button class="close-btn" onclick="closePop()">理解了！</button>
         </div>
     </div>
 
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script>
-        // 初始化動畫
-        AOS.init({ duration: 1000, once: true });
+        // 初始化動畫庫
+        AOS.init();
 
-        // 入場動畫移除
+        // 進入情境動畫結束後關閉 Loader
         window.addEventListener('load', () => {
             setTimeout(() => {
-                const overlay = document.getElementById('intro-overlay');
-                overlay.style.opacity = '0';
-                setTimeout(() => overlay.style.display = 'none', 1000);
-            }, 1500);
+                const loader = document.getElementById('intro-loader');
+                loader.style.opacity = '0';
+                setTimeout(() => loader.style.display = 'none', 1000);
+            }, 1800);
         });
 
-        // 切換內容區塊
-        function showSection(id) {
-            // 更新選單狀態
-            document.querySelectorAll('.nav-item').forEach(item => {
-                item.classList.remove('active');
-                if(item.innerText.includes(id === 'game' ? '網頁遊戲' : (id === 'threeD' ? '3D作品' : '反思'))) {
-                    item.classList.add('active');
-                }
-            });
+        // 選單切換邏輯
+        function switchTab(event, sectionId) {
+            // 切換按鈕樣式
+            document.querySelectorAll('.menu-btn').forEach(btn => btn.classList.remove('active'));
+            event.currentTarget.classList.add('active');
 
-            // 更新內容顯示
+            // 切換內容區塊
             document.querySelectorAll('.content-section').forEach(section => {
                 section.classList.remove('active');
             });
-            const activeSection = document.getElementById(id);
-            activeSection.classList.add('active');
+            document.getElementById(sectionId).classList.add('active');
             
-            // 重新觸發 AOS
+            // 每次切換重新觸發動畫
             AOS.refresh();
         }
 
-        // 彈窗功能
-        function openModal(title, desc) {
+        // 彈出提醒功能
+        function pop(title, text) {
             document.getElementById('modal-title').innerText = title;
-            document.getElementById('modal-desc').innerText = desc;
+            document.getElementById('modal-text').innerText = text;
             document.getElementById('modal').style.display = 'flex';
         }
 
-        function closeModal() {
+        function closePop() {
             document.getElementById('modal').style.display = 'none';
         }
 
-        // 點擊背景關閉彈窗
+        // 點擊 Modal 外部也可關閉
         window.onclick = function(event) {
-            if (event.target == document.getElementById('modal')) {
-                closeModal();
-            }
+            let modal = document.getElementById('modal');
+            if (event.target == modal) closePop();
         }
     </script>
 </body>
