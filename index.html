@@ -4,304 +4,382 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>114-2 高三科技應用專題作品集</title>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Noto+Sans+TC:wght@300;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;500;700&family=Montserrat:wght@300;600&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     <style>
         :root {
             --bg-white: #FFFFFF;
-            --soft-purple: #E6CFE6;
-            --accent-purple: #9d81a0; /* 深一點的紫色用於文字與按鈕 */
-            --text-dark: #2d2d2d;
-            --glass: rgba(230, 207, 230, 0.2);
+            --sub-purple: #E6CFE6;
+            --accent-purple: #D1B3D1;
+            --text-dark: #2D2D2D;
+            --glass-white: rgba(255, 255, 255, 0.8);
         }
 
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Noto Sans TC', 'Montserrat', sans-serif;
+            font-family: 'Montserrat', 'Noto Sans TC', sans-serif;
         }
 
         body {
             background-color: var(--bg-white);
             color: var(--text-dark);
-            overflow: hidden;
+            overflow-x: hidden;
             height: 100vh;
             display: flex;
             flex-direction: column;
         }
 
-        /* --- 上方主題橫幅 --- */
+        /* 背景流動質感 */
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 10% 20%, rgba(230, 207, 230, 0.3) 0%, transparent 50%);
+            z-index: -1;
+        }
+
+        /* --- 1. 上方主題橫幅 --- */
         header {
-            height: 12vh;
+            height: 80px;
             background: var(--bg-white);
+            border-bottom: 2px solid var(--sub-purple);
             display: flex;
             align-items: center;
-            padding: 0 50px;
-            border-bottom: 2px solid var(--soft-purple);
-            z-index: 10;
+            padding: 0 40px;
+            z-index: 100;
+            box-shadow: 0 4px 15px rgba(230, 207, 230, 0.2);
         }
 
         header h1 {
-            font-size: 1.6rem;
-            letter-spacing: 1px;
-            color: var(--text-dark);
-            font-weight: 900;
-            border-left: 8px solid var(--soft-purple);
-            padding-left: 20px;
+            font-size: 1.4rem;
+            letter-spacing: 2px;
+            font-weight: 600;
+            background: linear-gradient(90deg, #2D2D2D, #D1B3D1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
 
         /* --- 容器佈局 --- */
         .main-container {
             display: flex;
             flex: 1;
-            height: 88vh;
+            overflow: hidden;
         }
 
-        /* --- 左方選單 --- */
+        /* --- 2. 左方選單 --- */
         nav {
-            width: 300px;
-            background: var(--soft-purple);
-            padding: 50px 30px;
+            width: 280px;
+            background: var(--bg-white);
+            border-right: 1px solid #f0f0f0;
+            padding: 40px 20px;
             display: flex;
             flex-direction: column;
             gap: 15px;
-            box-shadow: 10px 0 30px rgba(0,0,0,0.02);
         }
 
-        .menu-item {
-            padding: 18px 25px;
-            border-radius: 0 30px 30px 0; /* K-POP 律動感的圓角 */
+        .nav-item {
+            padding: 15px 20px;
+            border-radius: 12px;
             cursor: pointer;
-            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
-            color: #7d6a7d;
-            font-weight: 700;
-            margin-left: -30px;
-            padding-left: 45px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            font-weight: 500;
+            border: 1px solid transparent;
+            color: #888;
         }
 
-        .menu-item:hover {
-            background: rgba(255, 255, 255, 0.5);
-            transform: translateX(10px);
+        .nav-item:hover {
+            background: var(--sub-purple);
             color: var(--text-dark);
+            transform: translateX(10px);
         }
 
-        .menu-item.active {
-            background: var(--bg-white);
-            color: var(--accent-purple);
-            box-shadow: -5px 5px 15px rgba(0,0,0,0.05);
+        .nav-item.active {
+            background: var(--sub-purple);
+            color: var(--text-dark);
+            border-left: 5px solid var(--accent-purple);
+            font-weight: 700;
         }
 
-        /* --- 右方內容顯示區 --- */
+        /* --- 3. 右方內容區 --- */
         main {
             flex: 1;
-            padding: 60px;
+            padding: 50px;
             overflow-y: auto;
-            background: linear-gradient(135deg, #ffffff 0%, #f9f4f9 100%);
+            scroll-behavior: smooth;
         }
 
         .content-section {
-            display: none;
-            max-width: 850px;
-            margin: 0 auto;
+            display: none; /* 初始隱藏 */
+            max-width: 900px;
+            animation: fadeIn 0.8s ease-out;
         }
 
         .content-section.active {
             display: block;
         }
 
-        /* 作品風格卡片 */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 卡片設計 */
         .card {
-            background: white;
-            border: 1px solid var(--soft-purple);
-            border-radius: 4px; /* 現代藝廊那種俐落的直角感 */
-            padding: 45px;
-            margin-top: 30px;
-            box-shadow: 20px 20px 0px var(--soft-purple); /* 藝術層次感陰影 */
+            background: var(--bg-white);
+            border: 1px solid var(--sub-purple);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 10px 10px 30px rgba(230, 207, 230, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: var(--sub-purple);
         }
 
         h2 {
-            font-size: 3rem;
-            margin-bottom: 10px;
-            font-weight: 900;
+            font-size: 2rem;
+            margin-bottom: 20px;
             color: var(--text-dark);
-            text-transform: uppercase;
         }
 
-        .subtitle {
-            color: var(--accent-purple);
-            font-weight: 700;
-            margin-bottom: 30px;
-            display: block;
+        .badge {
+            display: inline-block;
+            padding: 5px 15px;
+            background: var(--sub-purple);
+            border-radius: 50px;
+            font-size: 0.8rem;
+            margin-bottom: 15px;
+        }
+
+        p {
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 20px;
         }
 
         .btn-link {
             display: inline-block;
-            margin-top: 30px;
-            padding: 12px 35px;
-            background: var(--text-dark);
-            color: #fff;
             text-decoration: none;
-            font-weight: 700;
+            color: var(--text-dark);
+            padding: 10px 25px;
+            border: 1px solid var(--accent-purple);
+            border-radius: 50px;
             transition: 0.3s;
-            letter-spacing: 1px;
+            font-weight: 600;
         }
 
         .btn-link:hover {
             background: var(--accent-purple);
-            transform: translateY(-3px);
-        }
-
-        .reflection-item {
-            margin-bottom: 35px;
-            padding: 20px;
-            background: var(--glass);
-            border-radius: 8px;
-        }
-
-        /* 互動重點提醒 */
-        .highlight-hint {
-            background: var(--soft-purple);
-            padding: 2px 8px;
-            cursor: help;
-            font-weight: 700;
-            transition: 0.3s;
-        }
-
-        .highlight-hint:hover {
-            background: var(--accent-purple);
             color: white;
         }
 
-        /* Modal 提示視窗 */
+        /* 互動提示標籤 */
+        .tip-trigger {
+            color: #D1B3D1;
+            text-decoration: underline dotted;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* --- 彈窗 Modal --- */
         .modal {
             display: none;
             position: fixed;
-            top: 50%; left: 50%;
-            transform: translate(-50%, -50%);
-            background: #fff;
-            padding: 40px;
-            border: 3px solid var(--text-dark);
-            z-index: 100;
-            max-width: 450px;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
         }
 
-        .modal-overlay {
-            display: none;
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            max-width: 400px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+
+        .close-modal {
+            margin-top: 20px;
+            padding: 8px 20px;
+            background: var(--sub-purple);
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        /* 故事感啟動畫面 */
+        #intro-overlay {
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(230, 207, 230, 0.6);
-            backdrop-filter: blur(4px);
-            z-index: 99;
+            background: var(--bg-white);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: 1s ease;
         }
 
-        .close-btn {
-            margin-top: 25px;
-            background: none;
-            border: 1px solid #ccc;
-            padding: 5px 15px;
-            cursor: pointer;
+        .loader-text {
+            font-size: 1.5rem;
+            letter-spacing: 5px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.3; }
+            50% { opacity: 1; }
+            100% { opacity: 0.3; }
         }
     </style>
 </head>
 <body>
 
-<header>
-    <h1 class="animate__animated animate__fadeIn">114-2 高三科技應用專題作品集 - 31027 謝宗諺</h1>
-</header>
+    <div class="bg-gradient"></div>
 
-<div class="main-container">
-    <nav>
-        <div class="menu-item active" onclick="showSection('game')">WEB GAME</div>
-        <div class="menu-item" onclick="showSection('3d')">3D MODELING</div>
-        <div class="menu-item" onclick="showSection('reflection')">REFLECTION</div>
-    </nav>
+    <div id="intro-overlay">
+        <div class="loader-text">ZONG-YAN PORTFOLIO</div>
+        <p style="margin-top:20px; font-size: 0.9rem; color: #aaa;">科技與創意的交匯點</p>
+    </div>
 
-    <main>
-        <section id="game" class="content-section active animate__animated animate__fadeInRight">
-            <h2>極限滑雪</h2>
-            <span class="subtitle">大賽版 / Web-based Game</span>
-            <div class="card">
-                <h4 style="margin-bottom:15px; color: var(--accent-purple);">[ 創作心得 ]</h4>
-                <p style="line-height: 2; letter-spacing: 0.5px;">
-                    我覺得用 <span class="highlight-hint" onclick="showAlert('AI 輔助開發', 'AI 縮短了從靈感到實踐的距離，讓我能專注於遊戲玩法的設計。')">AI 做網頁小遊戲</span> 真的非常方便。
-                    之前還要慢慢地打程式碼根除錯，現在不用了，我只需要把我的想法跟 AI 說，他就會依照我的想法生成出我要做的東西！
-                </p>
-                <a href="https://kyujinqq.github.io/webgame/ai_studio_code.html" target="_blank" class="btn-link">LAUNCH PROJECT ➔</a>
-            </div>
-        </section>
+    <header>
+        <h1>114-2 高三科技應用專題作品集 - 31027 謝宗諺</h1>
+    </header>
 
-        <section id="3d" class="content-section animate__animated animate__fadeInRight">
-            <h2>Care Bear</h2>
-            <span class="subtitle">Friendly Bear / 3D Asset</span>
-            <div class="card">
-                <p style="font-size: 1.1rem; margin-bottom: 20px;">一隻既可愛又友善的熊熊。</p>
-                <h4 style="margin-bottom:15px; color: var(--accent-purple);">[ 創作心得 ]</h4>
-                <p style="line-height: 2;">
-                    這是我第一次接觸 <span class="highlight-hint" onclick="showAlert('初探 3D 領域', '從平面到立體，建模帶給我全新的空間邏輯思考訓練。')">3D 建模</span> 這個領域，我覺得非常的有趣，儘管在過程上有點艱辛，但看到成果第一次就成功我還是很開心的！！！
-                </p>
-                <a href="https://github.com/KyujinQQ/3d" target="_blank" class="btn-link">VIEW MODEL ➔</a>
-            </div>
-        </section>
+    <div class="main-container">
+        <nav>
+            <div class="nav-item active" onclick="showSection('game')">網頁遊戲</div>
+            <div class="nav-item" onclick="showSection('threeD')">3D作品</div>
+            <div class="nav-item" onclick="showSection('reflection')">學習反思與總結</div>
+        </nav>
 
-        <section id="reflection" class="content-section animate__animated animate__fadeInRight">
-            <h2>學習反思</h2>
-            <span class="subtitle">Summary of Learning</span>
-            <div class="card">
-                <div class="reflection-item">
-                    <strong>01. 技術實踐</strong>
-                    <p>使用 Monster Mash 及 Polycam 製作 3D 物件，並透過 Google AI Studio 生成網頁遊戲。</p>
+        <main>
+            <section id="game" class="content-section active" data-aos="fade-left">
+                <div class="card">
+                    <span class="badge">AI Studio x Web Game</span>
+                    <h2>極限滑雪 – 大賽版</h2>
+                    <p>這是一款透過指令生成的網頁小遊戲。在這個作品中，我嘗試挑戰如何將複雜的遊戲邏輯透過自然語言傳達給 AI。</p>
+                    <div style="background: #f9f9f9; padding: 20px; border-radius: 10px; margin-bottom: 20px;">
+                        <strong>創作心得：</strong>
+                        <p>我覺得用 <span class="tip-trigger" onclick="openModal('AI 技術', 'AI 不僅是工具，更是共同創作者，讓除錯不再是開發者的噩夢。')">AI 做網頁小遊戲</span> 真的非常方便，之前還要慢慢地打程式碼跟除錯，現在不用了，我只需要把我的想法跟AI說，他就會依照我的想法生成出我要做的東西！</p>
+                    </div>
+                    <a href="https://kyujinqq.github.io/webgame/ai_studio_code.html" target="_blank" class="btn-link">進入遊戲專案 →</a>
                 </div>
-                <div class="reflection-item">
-                    <strong>02. 挑戰與突破</strong>
-                    <p>最難的是在 <span class="highlight-hint" onclick="showAlert('技術瓶頸', 'GitHub 的驗證問題一度讓人沮喪，但我學會了切換設備與尋找替代方案。')">創建 GitHub 帳號</span> 與上傳過程。雖然瑣碎且碰到難關，但一一解決後得到了滿滿的成就感。</p>
+            </section>
+
+            <section id="threeD" class="content-section" data-aos="fade-left">
+                <div class="card">
+                    <span class="badge">3D Modeling</span>
+                    <h2>Care Bear (Friendly Bear)</h2>
+                    <p>角色概念：一隻既可愛又友善的熊熊。透過數位建模呈現溫暖、治癒的質感。</p>
+                    <div style="background: #f9f9f9; padding: 20px; border-radius: 10px; margin-bottom: 20px;">
+                        <strong>創作心得：</strong>
+                        <p>這是我第一次接觸 <span class="tip-trigger" onclick="openModal('3D 建模', '建模不僅是技術，更是對空間與形狀的深度體悟。')">3D 建模</span> 這個領域，我覺得非常的有趣，儘管在過程上有點艱辛，但看到成果第一次就成功我還是很開心的！！！</p>
+                    </div>
+                    <a href="https://github.com/KyujinQQ/3d" target="_blank" class="btn-link">查看模型資源庫 →</a>
                 </div>
-                <div class="reflection-item">
-                    <strong>03. 數位整合</strong>
-                    <p>最後使用 Gemini 生成學習成果網站首頁，將所有片段整合成完整的故事。</p>
+            </section>
+
+            <section id="reflection" class="content-section" data-aos="fade-left">
+                <div class="card">
+                    <span class="badge">Reflection</span>
+                    <h2>學習反思與總結</h2>
+                    <p>這門課程不僅是技術的累積，更是一場從 0 到 1 的創作旅程。</p>
+                    
+                    <ul style="list-style: none; margin-bottom: 30px;">
+                        <li style="margin-bottom: 10px;">✦ 使用 Monster Mash 及 Polycam 製作 3D 物件</li>
+                        <li style="margin-bottom: 10px;">✦ 使用 Google AI Studio 生成網頁遊戲</li>
+                        <li style="margin-bottom: 10px;">✦ 使用 GitHub 上傳網頁</li>
+                        <li style="margin-bottom: 10px;">✦ 使用 Gemini 生成學習成果網站首頁</li>
+                    </ul>
+
+                    <div style="border-top: 1px solid var(--sub-purple); pt: 20px;">
+                        <p><strong>心得筆記：</strong></p>
+                        <p>製作 3D 物件很有趣，而且很真實；Google AI Studio 生成網頁遊戲令我印象深刻，讓我可以只表達我的想法就可以有一個真實的網頁被做出來。</p>
+                        <p>我覺得最難的是在 <span class="tip-trigger" onclick="openModal('克服難關', '技術問題總會有解法，關鍵在於耐心與尋找正確的替代方案（如改用手機驗證）。')">創建 GitHub 帳號</span> 的時候，因為一直驗證不過，最後用手機創建帳號才成功；網頁上傳到 GitHub 過程也是，非常的瑣碎，碰到了非常多的難關，還好一一解決，最後也得到滿滿的成就感。</p>
+                    </div>
                 </div>
-            </div>
-        </section>
-    </main>
-</div>
+            </section>
+        </main>
+    </div>
 
-<div class="modal-overlay" id="overlay" onclick="closeAlert()"></div>
-<div class="modal" id="modal">
-    <h3 id="modal-title" style="margin-bottom: 15px; border-bottom: 2px solid var(--soft-purple); padding-bottom: 10px;"></h3>
-    <p id="modal-text" style="line-height: 1.8; color: #555;"></p>
-    <button class="close-btn" onclick="closeAlert()">CLOSE</button>
-</div>
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <h3 id="modal-title" style="margin-bottom: 15px; color: var(--accent-purple);"></h3>
+            <p id="modal-desc"></p>
+            <button class="close-modal" onclick="closeModal()">關閉</button>
+        </div>
+    </div>
 
-<script>
-    function showSection(sectionId) {
-        document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
-        document.querySelectorAll('.menu-item').forEach(m => m.classList.remove('active'));
-        
-        const target = document.getElementById(sectionId);
-        target.classList.add('active');
-        event.currentTarget.classList.add('active');
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // 初始化動畫
+        AOS.init({ duration: 1000, once: true });
 
-        // 動畫重置
-        target.classList.remove('animate__fadeInRight');
-        void target.offsetWidth;
-        target.classList.add('animate__fadeInRight');
-    }
+        // 入場動畫移除
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                const overlay = document.getElementById('intro-overlay');
+                overlay.style.opacity = '0';
+                setTimeout(() => overlay.style.display = 'none', 1000);
+            }, 1500);
+        });
 
-    function showAlert(title, text) {
-        document.getElementById('modal-title').innerText = title;
-        document.getElementById('modal-text').innerText = text;
-        document.getElementById('modal').style.display = 'block';
-        document.getElementById('overlay').style.display = 'block';
-    }
+        // 切換內容區塊
+        function showSection(id) {
+            // 更新選單狀態
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+                if(item.innerText.includes(id === 'game' ? '網頁遊戲' : (id === 'threeD' ? '3D作品' : '反思'))) {
+                    item.classList.add('active');
+                }
+            });
 
-    function closeAlert() {
-        document.getElementById('modal').style.display = 'none';
-        document.getElementById('overlay').style.display = 'none';
-    }
-</script>
+            // 更新內容顯示
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            const activeSection = document.getElementById(id);
+            activeSection.classList.add('active');
+            
+            // 重新觸發 AOS
+            AOS.refresh();
+        }
 
-</body>
-</html>
+        // 彈窗功能
+        function openModal(title, desc) {
+            document.getElementById('modal-title').innerText = title;
+            document.getElementById('modal-desc').innerText = desc;
+            document.getElementById('modal').style.display = 'flex';
+        }
 
+        function closeModal() {
+            document.getElementById('modal').style.display = 'none';
+        }
+
+        // 點擊背景關閉彈窗
+        window.onclick = function(event) {
+            if (event.target == document.getElementById('modal')) {
+                closeModal();
+            }
+        }
+    </script>
 </body>
 </html>
